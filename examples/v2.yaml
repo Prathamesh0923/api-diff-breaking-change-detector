@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info: {title: Pets, version: "2.0"}
+paths:
+  /pets:
+    get:
+      parameters:
+        - {name: limit, in: query, schema: {type: integer}}
+        - {name: owner, in: query, required: true, schema: {type: string}}
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: "#/components/schemas/Pet"}}
+    post:
+      requestBody:
+        content:
+          application/json: {schema: {$ref: "#/components/schemas/NewPet"}}
+      responses: {"201": {description: created}}
+  /owners:
+    get:
+      responses: {"200": {description: ok}}
+components:
+  schemas:
+    NewPet:
+      type: object
+      required: [name, age]
+      properties:
+        name: {type: string}
+        age: {type: integer}
+        kind: {type: string, enum: [dog]}
+    Pet:
+      type: object
+      required: [id]
+      properties:
+        id: {type: string}
+        name: {type: string}
